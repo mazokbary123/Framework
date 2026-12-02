@@ -3,6 +3,12 @@ setlocal enabledelayedexpansion
 
 pushd "%~dp0"
 
+REM Spring 7 et MapFile necessitent Java 17+ : utiliser le JDK 21 s'il existe
+if exist "C:\Program Files\Java\jdk-21.0.11\bin\javac.exe" (
+    set "JAVA_HOME=C:\Program Files\Java\jdk-21.0.11"
+    set "PATH=!JAVA_HOME!\bin;!PATH!"
+)
+
 REM --------------------------
 REM VARIABLES
 REM --------------------------
