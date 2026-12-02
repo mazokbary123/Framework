@@ -45,6 +45,11 @@ public class FrontControllerServlet extends HttpServlet {
             this.prefix = (String) context.getAttribute("prefix");
             this.suffix = (String) context.getAttribute("suffix");
             this.springContext = (ApplicationContext) context.getAttribute("springContext");
+            if (this.springContext == null) {
+                // Contexte racine cree par org.springframework.web.context.ContextLoaderListener
+                this.springContext = (ApplicationContext) context.getAttribute(
+                        "org.springframework.web.context.WebApplicationContext.ROOT");
+            }
 
             List<String> controllersFromContext = (List<String>) context.getAttribute("listController");
             if (controllersFromContext != null) {
