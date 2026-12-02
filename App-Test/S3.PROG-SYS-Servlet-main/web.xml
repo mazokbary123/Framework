@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+    <display-name>Application WEB affichant les infos servlet</display-name>
+
+    <!-- UTF-8 pour les parametres recus (accents) et les reponses -->
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
+
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>
+            /WEB-INF/applicationContext.xml
+        </param-value>
+    </context-param>
+
+    <!-- Doit rester AVANT AppStartUpListener : cree le contexte Spring -->
+    <listener>
+        <listener-class>
+            org.springframework.web.context.ContextLoaderListener
+        </listener-class>
+    </listener>
+
+    <listener>
+        <listener-class>
+            mg.itu.myframework.listener.AppStartUpListener
+        </listener-class>
+    </listener>
+
+    <servlet>
+        <servlet-name>HelloWorld</servlet-name>
+        <servlet-class>HelloWorld</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>HelloWorld</servlet-name>
+        <url-pattern>/hellowrld.lk</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>FrontControllerServlet</servlet-name>
+        <servlet-class>mg.itu.myframework.controller.FrontControllerServlet</servlet-class>
+    </servlet>
+
+    <!-- Packages scannes par le framework pour trouver les @Controller -->
+    <context-param>
+        <param-name>packageNames</param-name>
+        <param-value>controller</param-value>
+    </context-param>
+
+    <!-- CDN Apache (VirtualHost XAMPP) ou le projet Autonome depose les QR codes :
+         {cdnUrl}/patients/{id}/qrcode/{id}-qrcode.jpg -->
+    <context-param>
+        <param-name>cdnUrl</param-name>
+        <param-value>http://localhost:7777</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>prefix</param-name>
+        <param-value></param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>suffix</param-name>
+        <param-value>.jsp</param-value>
+    </context-param>
+
+    <servlet-mapping>
+        <servlet-name>FrontControllerServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>

@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS hopital;
+use hopital;
+CREATE TABLE IF NOT EXISTS patients (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL  ,
+    prenom VARCHAR(100) NOT NULL,
+    date_naissance DATE NOT NULL,
+    sexe ENUM('M', 'F') NOT NULL,
+    email VARCHAR(150) UNIQUE
+);
